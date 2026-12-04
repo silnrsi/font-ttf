@@ -1,6 +1,6 @@
 package Font::TTF;
 
-$VERSION = '1.07';    # RMH     23-Nov-2026      Bug fixes; uvs support
+$VERSION = '1.07';    # RMH      3-Dec-2026      Bug fixes; uvs support
 # $VERSION = '1.06';    # RMH     02-Aug-2016      Bug fixes; updated OT tags;
 # $VERSION = '1.05';    # MJPH    19-Jan-2015      Bug fixes; updated OT tags; GSUB Lookup Type 8 support
 # $VERSION = '1.04';    # MJPH     8-Jan-2014      License, POD, and perl -w tidying; bug fixes

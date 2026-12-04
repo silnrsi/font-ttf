@@ -1,4 +1,4 @@
-1.07  2026-12-04
+1.07  2026-12-03
 
 * Add support for cmap format 14 subtables (Unicode Variation Sequences)
 * Bux fixes
