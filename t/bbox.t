@@ -9,17 +9,13 @@ use warnings;
 use Test::More tests => 4;
 use Font::TTF::Font;
 
-our $TODO;
-
 my $testfont = read_all(Font::TTF::Font->open("t/testfont.ttf"));
 my @outlines = outlines($testfont);
 my $wrong_font = font_without_bearings($testfont);
 
 my $font = update_table($wrong_font, "hmtx");
 ok scalar(grep $_, @{$font->{'hmtx'}{'lsb'}}), "updating hmtx sets the real left side bearings";
-$TODO = "glyphs that aren't dirty keep the bounding box from the file";
 is differing_glyphs($font), "", "after updating hmtx, xMin and left side bearing are the same";
-undef $TODO;
 is_deeply [outlines($font)], \@outlines, "updating hmtx keeps the outlines and instructions";
 
 $font = update_table($wrong_font, "head");
