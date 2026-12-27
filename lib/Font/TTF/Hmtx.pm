@@ -159,7 +159,12 @@ sub update
     {
         my ($g) = $self->{' PARENT'}{'loca'}{'glyphs'}[$i];
         if ($g)
-        { $self->{'lsb'}[$i] = $g->read->update_bbox->{'xMin'}; }
+        {
+            $self->{'lsb'}[$i] = $g->read->update_bbox->{'xMin'};
+# glyphs that aren't dirty get written as they were read, so their data needs the new bbox, too
+            substr($g->{' DAT'}, 2, 8) = pack("n4", @$g{'xMin', 'yMin', 'xMax', 'yMax'})
+                if ($g->{'numberOfContours'} && !$g->{' isDirty'});
+        }
         else
         { $self->{'lsb'}[$i] = 0; }
     }
